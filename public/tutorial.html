@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutorial — Mail Mo</title>
+  <meta name="description" content="Learn how to set up and use Mail Mo for your email marketing campaigns — step-by-step tutorial." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Top Nav -->
+    <nav class="topnav">
+      <a href="/" class="logo">
+        <span class="logo-stamp">Mo</span>
+        <span class="logo-text">Mail Mo</span>
+      </a>
+      <div class="topnav-links">
+        <a href="/" class="nav-link" id="nav-campaign">Campaigns</a>
+        <a href="/tutorial" class="nav-link active" id="nav-tutorial">Tutorial</a>
+      </div>
+    </nav>
+
+    <!-- Tutorial Content -->
+    <main class="main tutorial-page">
+
+      <div class="card tutorial-intro">
+        <h1 class="card-title">How to use Mail Mo 📬</h1>
+        <p class="card-subtitle">
+          Get your first email campaign out the door in under 5 minutes. Here's everything you need to know.
+        </p>
+      </div>
+
+      <!-- Step-by-step guide -->
+      <div class="tutorial-steps">
+
+        <div class="card tut-step">
+          <div class="tut-step-badge">Step 1</div>
+          <h2 class="tut-step-title">Get your Gmail App Password 🔑</h2>
+          <p class="tut-step-body">
+            Mail Mo sends emails through your Gmail account. For security, Google requires an <strong>App Password</strong> instead of your regular password.
+          </p>
+          <div class="tut-instructions">
+            <div class="tut-instruction-item">
+              <span class="tut-num">1</span>
+              <span>Go to <a href="https://myaccount.google.com/security" target="_blank" rel="noopener">Google Account → Security</a></span>
+            </div>
+            <div class="tut-instruction-item">
+              <span class="tut-num">2</span>
+              <span>Make sure <strong>2-Step Verification</strong> is turned ON</span>
+            </div>
+            <div class="tut-instruction-item">
+              <span class="tut-num">3</span>
+              <span>Go to <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">App Passwords</a></span>
+            </div>
+            <div class="tut-instruction-item">
+              <span class="tut-num">4</span>
+              <span>Create a new app password — name it anything (e.g. "Mail Mo")</span>
+            </div>
+            <div class="tut-instruction-item">
+              <span class="tut-num">5</span>
+              <span>Copy the 16-character password — you'll paste it in step 1 of the campaign wizard</span>
+            </div>
+          </div>
+          <div class="tut-callout tut-callout-info">
+            💡 <strong>Your password is never stored.</strong> It stays in your browser session only and disappears when you close the tab.
+          </div>
+        </div>
+
+        <div class="card tut-step">
+          <div class="tut-step-badge">Step 2</div>
+          <h2 class="tut-step-title">Write your email template ✍️</h2>
+          <p class="tut-step-body">
+            Write your subject line and email body like a normal email, but add <strong>{{variables}}</strong> wherever you want personalized content.
+          </p>
+          <div class="tut-example-box">
+            <div class="tut-example-label">Example template</div>
+            <div class="tut-example-content">
+              <p><strong>Subject:</strong> Quick question about {{company}}</p>
+              <br/>
+              <p>Hey {{name}},</p>
+              <br/>
+              <p>I noticed that {{company}} is doing some amazing work in {{field}}. I'd love to chat about a potential collaboration.</p>
+              <br/>
+              <p>Would you be open to a quick 15-minute call this week?</p>
+              <br/>
+              <p>Cheers,<br/>Your Name</p>
+            </div>
+          </div>
+          <div class="tut-callout tut-callout-tip">
+            ✨ <strong>You can use any variable name you want!</strong> Just make sure it matches a column in your contact list. Common ones: {{name}}, {{company}}, {{role}}, {{city}}.
+          </div>
+        </div>
+
+        <div class="card tut-step">
+          <div class="tut-step-badge">Step 3</div>
+          <h2 class="tut-step-title">Prepare your contacts 📋</h2>
+          <p class="tut-step-body">
+            You can either <strong>upload a CSV file</strong> or <strong>type in contacts manually</strong>. If using a CSV, here's the format:
+          </p>
+          <div class="tut-example-box">
+            <div class="tut-example-label">contacts.csv</div>
+            <div class="tut-example-content" style="font-family: monospace; font-size: 0.85rem;">
+              <p>email,name,company,field</p>
+              <p>alice@startup.io,Alice Chen,NovaTech,AI</p>
+              <p>bob@agency.com,Bob Martinez,CreativeHQ,Design</p>
+              <p>carol@corp.co,Carol Davis,GreenEnergy,Sustainability</p>
+            </div>
+          </div>
+          <div class="tut-callout tut-callout-warn">
+            ⚠️ <strong>The first row must be headers</strong>, and one column must be called <strong>email</strong>. The other column names should match your template variables.
+          </div>
+        </div>
+
+        <div class="card tut-step">
+          <div class="tut-step-badge">Step 4</div>
+          <h2 class="tut-step-title">Preview & send 🚀</h2>
+          <p class="tut-step-body">
+            Before anything goes out, Mail Mo shows you exactly what each person will receive. Check the previews, make sure they look right, and hit <strong>Send All</strong>.
+          </p>
+          <div class="tut-instructions">
+            <div class="tut-instruction-item">
+              <span class="tut-num">→</span>
+              <span>Emails are sent one at a time with a short delay to avoid spam filters</span>
+            </div>
+            <div class="tut-instruction-item">
+              <span class="tut-num">→</span>
+              <span>You'll see real-time status for each email (sent ✓ or failed ✕)</span>
+            </div>
+            <div class="tut-instruction-item">
+              <span class="tut-num">→</span>
+              <span>A progress bar tracks the overall campaign</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card tut-step tut-tips">
+          <h2 class="tut-step-title">Pro tips for better results 🎯</h2>
+          <div class="tut-tip-grid">
+            <div class="tut-tip-card">
+              <div class="tut-tip-icon">🎨</div>
+              <h3>Personalize everything</h3>
+              <p>Emails with the recipient's name and company in the subject line get 2x more opens.</p>
+            </div>
+            <div class="tut-tip-card">
+              <div class="tut-tip-icon">📏</div>
+              <h3>Keep it short</h3>
+              <p>The best marketing emails are under 150 words. Get to the point fast.</p>
+            </div>
+            <div class="tut-tip-card">
+              <div class="tut-tip-icon">🕐</div>
+              <h3>Timing matters</h3>
+              <p>Tuesday–Thursday mornings tend to have the highest open rates.</p>
+            </div>
+            <div class="tut-tip-card">
+              <div class="tut-tip-icon">🧪</div>
+              <h3>Test first</h3>
+              <p>Send a test email to yourself before blasting your whole list. Catch typos early!</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="text-align: center; padding: 20px 0 40px;">
+        <a href="/" class="btn btn-primary">Start a Campaign →</a>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+</body>
+</html>

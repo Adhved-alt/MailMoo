@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColdReach — Send Personalized Cold Emails</title>
+  <meta name="description" content="Create email templates, upload contacts, and send personalized cold emails at scale." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Animated background -->
+    <div class="bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
+          <path d="M8 12L16 17L24 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 12V20C8 21.1 8.9 22 10 22H22C23.1 22 24 21.1 24 20V12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 12L16 7L24 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32">
+              <stop stop-color="#6366f1"/>
+              <stop offset="1" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">ColdReach</span>
+      </div>
+    </header>
+
+    <!-- Stepper -->
+    <nav class="stepper" id="stepper">
+      <div class="step-item active" data-step="0">
+        <div class="step-number">1</div>
+        <span class="step-label">Credentials</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" data-step="1">
+        <div class="step-number">2</div>
+        <span class="step-label">Template</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" data-step="2">
+        <div class="step-number">3</div>
+        <span class="step-label">Contacts</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" data-step="3">
+        <div class="step-number">4</div>
+        <span class="step-label">Send</span>
+      </div>
+    </nav>
+
+    <!-- Step Panels -->
+    <main class="main">
+      <div class="panel-container" id="panel-container">
+        <!-- Step 0: Credentials -->
+        <section class="panel active" id="panel-credentials"></section>
+        <!-- Step 1: Template -->
+        <section class="panel" id="panel-template"></section>
+        <!-- Step 2: Contacts -->
+        <section class="panel" id="panel-contacts"></section>
+        <!-- Step 3: Preview & Send -->
+        <section class="panel" id="panel-preview"></section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

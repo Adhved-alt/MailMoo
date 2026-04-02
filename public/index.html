@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mail Mo — Email Marketing Made Simple</title>
+  <meta name="description" content="Create email campaigns, personalize templates, and reach your audience with Mail Mo — the friendliest email marketing tool." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Top Nav -->
+    <nav class="topnav">
+      <a href="/" class="logo">
+        <span class="logo-stamp">Mo</span>
+        <span class="logo-text">Mail Mo</span>
+      </a>
+      <div class="topnav-links">
+        <a href="/" class="nav-link active" id="nav-campaign">Campaigns</a>
+        <a href="/tutorial" class="nav-link" id="nav-tutorial">Tutorial</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <h1 class="hero-title">
+        Email marketing,<br/>
+        <span class="hero-highlight">without the headache.</span>
+      </h1>
+      <p class="hero-subtitle">Write a template, drop in your contacts, and let Mail Mo send personalized emails to every single one. No subscriptions, no complexity.</p>
+      <button class="btn btn-primary hero-cta" id="btn-get-started">Let's go →</button>
+    </section>
+
+    <!-- Stepper (hidden until started) -->
+    <nav class="stepper" id="stepper" style="display:none;">
+      <div class="step-item active" data-step="0">
+        <div class="step-number">1</div>
+        <span class="step-label">Connect</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" data-step="1">
+        <div class="step-number">2</div>
+        <span class="step-label">Template</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" data-step="2">
+        <div class="step-number">3</div>
+        <span class="step-label">Audience</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" data-step="3">
+        <div class="step-number">4</div>
+        <span class="step-label">Send</span>
+      </div>
+    </nav>
+
+    <!-- Step Panels -->
+    <main class="main" id="main-panels" style="display:none;">
+      <div class="panel-container" id="panel-container">
+        <section class="panel active" id="panel-credentials"></section>
+        <section class="panel" id="panel-template"></section>
+        <section class="panel" id="panel-contacts"></section>
+        <section class="panel" id="panel-preview"></section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
