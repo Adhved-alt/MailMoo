@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import multer from 'multer';
 import { sendEmail, testConnection } from './mailer.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -9,6 +10,12 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3001;
+
+// Multer config: store file in memory (buffer), max 5 MB
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+});
 
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
@@ -30,16 +37,20 @@ app.post('/api/test', async (req, res) => {
   }
 });
 
-// Send a single email
-app.post('/api/send', async (req, res) => {
+// Send a single email (with optional resume attachment)
+app.post('/api/send', upload.single('resume'), async (req, res) => {
   try {
     const { email, appPassword, to, subject, body } = req.body;
     if (!email || !appPassword || !to || !subject || !body) {
       return res.status(400).json({ error: 'Missing required fields' });
     }
-    const info = await sendEmail(email, appPassword, to, subject, body);
+    const attachment = req.file || null;
+    console.log(`📧 Sending to ${to}...`);
+    const info = await sendEmail(email, appPassword, to, subject, body, attachment);
+    console.log(`✅ Sent to ${to} — ${info.messageId}`);
     res.json({ success: true, messageId: info.messageId });
   } catch (err) {
+    console.error(`❌ Failed to send:`, err.message);
     res.status(400).json({ error: err.message });
   }
 });

@@ -13,6 +13,7 @@
     contacts: [],
     variables: [],
     sendResults: [],
+    resumeFile: null,
   };
 
   // ===== HELPERS =====
@@ -236,6 +237,25 @@
           '<p class="form-hint">Use any variable — {{name}}, {{company}}, {{role}}, whatever you need.</p>' +
         '</div>' +
         '<div id="var-chips-area"></div>' +
+        '<div class="form-group" style="margin-top:24px;">' +
+          '<label class="form-label">Attach Resume (optional)</label>' +
+          '<div class="resume-upload-area" id="resume-upload-area">' +
+            '<input type="file" id="resume-input" accept=".pdf,.doc,.docx" style="display:none;" />' +
+            '<div id="resume-placeholder" class="resume-placeholder">' +
+              '<div class="resume-upload-icon">📎</div>' +
+              '<div class="resume-upload-text">Click to attach your resume</div>' +
+              '<div class="resume-upload-hint">PDF, DOC, or DOCX — max 5 MB</div>' +
+            '</div>' +
+            '<div id="resume-attached" class="resume-attached" style="display:none;">' +
+              '<div class="resume-file-info">' +
+                '<span class="resume-file-icon">📄</span>' +
+                '<span class="resume-file-name" id="resume-file-name"></span>' +
+                '<span class="resume-file-size" id="resume-file-size"></span>' +
+              '</div>' +
+              '<button class="btn btn-ghost resume-remove-btn" id="btn-remove-resume" type="button">✕ Remove</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
         '<div class="btn-row btn-row-between">' +
           '<button class="btn btn-secondary" id="btn-tpl-back">← Connect</button>' +
           '<button class="btn btn-primary" id="btn-tpl-next">Next → Audience</button>' +
@@ -256,6 +276,47 @@
     subjectInput.addEventListener('input', updateVars);
     bodyInput.addEventListener('input', updateVars);
     updateVars();
+
+    // Resume upload
+    var resumeInput = document.getElementById('resume-input');
+    var resumePlaceholder = document.getElementById('resume-placeholder');
+    var resumeAttached = document.getElementById('resume-attached');
+
+    function showResumeState() {
+      if (state.resumeFile) {
+        resumePlaceholder.style.display = 'none';
+        resumeAttached.style.display = 'flex';
+        document.getElementById('resume-file-name').textContent = state.resumeFile.name;
+        var sizeKB = (state.resumeFile.size / 1024).toFixed(1);
+        document.getElementById('resume-file-size').textContent = sizeKB > 1024 ? (sizeKB / 1024).toFixed(1) + ' MB' : sizeKB + ' KB';
+      } else {
+        resumePlaceholder.style.display = '';
+        resumeAttached.style.display = 'none';
+      }
+    }
+    showResumeState();
+
+    resumePlaceholder.addEventListener('click', function () { resumeInput.click(); });
+
+    resumeInput.addEventListener('change', function (e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        toast('File too large — max 5 MB', 'error');
+        return;
+      }
+      state.resumeFile = file;
+      showResumeState();
+      toast('Resume attached!', 'success');
+    });
+
+    document.getElementById('btn-remove-resume').addEventListener('click', function (e) {
+      e.stopPropagation();
+      state.resumeFile = null;
+      resumeInput.value = '';
+      showResumeState();
+      toast('Resume removed', 'info');
+    });
 
     document.getElementById('btn-tpl-back').addEventListener('click', function () { goToStep(0); });
     document.getElementById('btn-tpl-next').addEventListener('click', function () {
@@ -448,6 +509,12 @@
         '<p class="card-subtitle">' +
           'Here\'s how each email will look. Give them a once-over, then smash that send button.' +
         '</p>' +
+        (state.resumeFile
+          ? '<div class="resume-indicator">' +
+              '<span class="resume-indicator-icon">📎</span>' +
+              '<span class="resume-indicator-text">Attaching: <strong>' + escapeHTML(state.resumeFile.name) + '</strong></span>' +
+            '</div>'
+          : '') +
         '<div class="send-summary" id="send-summary" style="display:none;">' +
           '<div class="summary-stat"><div class="stat-value total-color" id="stat-total">0</div><div class="stat-label">Total</div></div>' +
           '<div class="summary-stat"><div class="stat-value success-color" id="stat-success">0</div><div class="stat-label">Sent</div></div>' +
@@ -486,13 +553,20 @@
         statusEl.innerHTML = '<span class="badge badge-pending">Sending…</span>';
 
         try {
-          var res = await apiPost('/api/send', {
-            email: state.credentials.email,
-            appPassword: state.credentials.appPassword,
-            to: previews[i].to,
-            subject: previews[i].subject,
-            body: previews[i].body.replace(/\n/g, '<br/>'),
-          });
+          var formData = new FormData();
+          formData.append('email', state.credentials.email);
+          formData.append('appPassword', state.credentials.appPassword);
+          formData.append('to', previews[i].to);
+          formData.append('subject', previews[i].subject);
+          formData.append('body', previews[i].body.replace(/\n/g, '<br/>'));
+          if (state.resumeFile) {
+            formData.append('resume', state.resumeFile);
+          }
+
+          var res = await fetch('/api/send', {
+            method: 'POST',
+            body: formData,
+          }).then(function (r) { return r.json(); });
 
           if (res.success) {
             sent++;
